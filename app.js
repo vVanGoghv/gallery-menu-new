@@ -39,6 +39,14 @@ const productsBySection = {
     ],
     Пасты: [
       {
+        id: 'food-pasta-tom-yum',
+        name: 'Паста Том Ям',
+        description: 'Фетучини, мидии, креветки, кальмары, пармезан, черри, лайм, кунжут, сливочный соус, соус том ям',
+        measure: '280 г',
+        price: 850,
+        image: 'assets/food/pasta-tom-yum.webp',
+      },
+      {
         id: 'food-pasta-chicken-mushroom',
         name: 'Паста курица-грибы',
         description: 'Фетучини, курица, шампиньоны, пармезан, сливочный соус',
@@ -340,6 +348,11 @@ const sheetClose = document.querySelector('.sheet-close');
 const sheetItems = document.querySelector('.sheet-items');
 const sheetEmpty = document.querySelector('.sheet-empty');
 const sheetTotal = document.querySelector('#sheet-total');
+const promoDialog = document.querySelector('.promo-dialog');
+const promoCard = document.querySelector('.promo-card');
+const promoClose = document.querySelector('.promo-close');
+const promoContinue = document.querySelector('.promo-continue');
+const promoSeenKey = 'galleryLounge.promo.summerSet2026.seen';
 
 function formatPrice(value) {
   return `${value.toLocaleString('ru-RU')} ₽`;
@@ -643,6 +656,33 @@ function closeSheet() {
   showSelection.focus();
 }
 
+function closePromo() {
+  if (promoDialog?.open) promoDialog.close();
+}
+
+function openPromoOnFirstVisit() {
+  if (!promoDialog || typeof promoDialog.showModal !== 'function') return;
+
+  let hasSeenPromo = false;
+  try {
+    hasSeenPromo = localStorage.getItem(promoSeenKey) === 'true';
+  } catch {
+    // Меню и предложение продолжают работать, даже если хранилище недоступно.
+  }
+
+  if (hasSeenPromo) return;
+
+  promoDialog.showModal();
+  document.body.classList.add('has-promo');
+  promoClose?.focus();
+
+  try {
+    localStorage.setItem(promoSeenKey, 'true');
+  } catch {
+    // В приватном режиме предложение может появиться снова при следующем визите.
+  }
+}
+
 primaryTabs.forEach((tab) => {
   tab.addEventListener('click', () => {
     state.section = tab.dataset.section;
@@ -661,6 +701,20 @@ primaryTabs.forEach((tab) => {
 showSelection.addEventListener('click', openSheet);
 sheetClose.addEventListener('click', closeSheet);
 sheetBackdrop.addEventListener('click', closeSheet);
+promoClose?.addEventListener('click', closePromo);
+promoContinue?.addEventListener('click', closePromo);
+promoDialog?.addEventListener('close', () => {
+  document.body.classList.remove('has-promo');
+});
+promoDialog?.addEventListener('click', (event) => {
+  if (!promoCard) return;
+  const cardRect = promoCard.getBoundingClientRect();
+  const isInsideCard = event.clientX >= cardRect.left
+    && event.clientX <= cardRect.right
+    && event.clientY >= cardRect.top
+    && event.clientY <= cardRect.bottom;
+  if (!isInsideCard) closePromo();
+});
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !sheet.hidden) closeSheet();
 });
@@ -668,3 +722,4 @@ document.addEventListener('keydown', (event) => {
 renderCategories();
 renderContent();
 updateSelectionUi();
+setTimeout(openPromoOnFirstVisit, 0);

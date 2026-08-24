@@ -8,6 +8,7 @@
     <link rel="icon" href="assets/gallery-logo.png" type="image/png" />
     <link rel="preload" href="assets/gallery-logo.png" as="image" />
     <link rel="preload" href="assets/food/meat-cut.webp" as="image" type="image/webp" />
+    <link rel="preload" href="assets/promo/summer-set.webp" as="image" type="image/webp" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -38,6 +39,27 @@
 
       <section class="product-feed" aria-live="polite"></section>
     </main>
+
+    <dialog class="promo-dialog" aria-labelledby="promo-title" aria-describedby="promo-description">
+      <article class="promo-card">
+        <div class="promo-media">
+          <img src="assets/promo/summer-set.webp" alt="Кальян, ягодный лимонад и арбуз из летнего сета" />
+          <div class="promo-media-shade" aria-hidden="true"></div>
+          <button class="promo-close" type="button" aria-label="Закрыть специальное предложение">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg>
+          </button>
+        </div>
+        <div class="promo-content">
+          <p class="promo-kicker">Специальное предложение</p>
+          <h2 id="promo-title">Летний сет</h2>
+          <p id="promo-description">Кальян, лимонад, арбуз или дыня на выбор</p>
+          <div class="promo-footer">
+            <strong>2 500 ₽</strong>
+            <button class="promo-continue" type="button">Перейти к меню</button>
+          </div>
+        </div>
+      </article>
+    </dialog>
 
     <aside class="selection-tray" aria-label="Выбранные позиции">
       <div>

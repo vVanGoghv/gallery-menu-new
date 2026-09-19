@@ -1,4 +1,14 @@
+@font-face {
+  font-family: "Oswald";
+  src: url("assets/fonts/oswald-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --display-font: "Oswald", Impact, "Arial Narrow", sans-serif;
+  --logo-height: 78px;
   color-scheme: dark;
   --black: #050505;
   --surface: #0a0b0a;
@@ -20,7 +30,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 14px); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) - var(--logo-height) + 14px); }
 body { margin: 0; min-width: 320px; color: var(--white); background: var(--black); overflow-x: hidden; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; }
@@ -33,7 +43,7 @@ button { font: inherit; }
   width: min(108%, 464px);
   z-index: -2;
   opacity: .76;
-  background: #050505 url("assets/calligraphy-bg.png") center top / 520px auto repeat-y;
+  background: #050505 url("assets/calligraphy-bg.webp") center top / 520px auto repeat-y;
   box-shadow: 0 0 70px rgba(0,0,0,.86);
   transform: translateX(-50%);
 }
@@ -48,7 +58,8 @@ button { font: inherit; }
 .app-header {
   position: sticky;
   z-index: 30;
-  top: 0;
+  /* The logo scrolls away naturally; the navigation stays pinned without layout jumps. */
+  top: calc(-1 * var(--logo-height));
   width: min(100%, 430px);
   margin: 0 auto;
   height: var(--header-height);
@@ -59,7 +70,7 @@ button { font: inherit; }
 }
 
 .logo-link {
-  height: 78px;
+  height: var(--logo-height);
   display: grid;
   place-items: center;
   border-bottom: 1px solid rgba(255,255,255,.14);
@@ -70,17 +81,19 @@ button { font: inherit; }
 .primary-nav {
   height: 60px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-bottom: 1px solid rgba(255,255,255,.14);
 }
 
 .primary-tab {
+  padding-inline: 2px;
   position: relative;
   color: #d8d7d1;
   background: transparent;
   border: 0;
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-family: var(--display-font);
   font-size: 18px;
+  font-weight: 700;
   letter-spacing: .065em;
   text-transform: uppercase;
   cursor: pointer;
@@ -99,6 +112,7 @@ button { font: inherit; }
 }
 
 .primary-tab.is-active { color: var(--yellow); }
+.offers-button { color: var(--yellow); }
 .primary-tab.is-active::after { background: var(--yellow); transform: scaleX(1); }
 
 .category-rail-wrap { height: var(--category-rail-height); display: flex; align-items: center; overflow: hidden; }
@@ -121,8 +135,9 @@ button { font: inherit; }
   background: rgba(9,9,9,.7);
   border: 1px solid rgba(255,255,255,.22);
   border-radius: 999px;
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-family: var(--display-font);
   font-size: 15px;
+  font-weight: 700;
   letter-spacing: .07em;
   text-transform: uppercase;
   scroll-snap-align: start;
@@ -160,9 +175,9 @@ button { font: inherit; }
 
 .section-heading h1 {
   margin: 0;
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-family: var(--display-font);
   font-size: clamp(46px, 11vw, 54px);
-  font-weight: 400;
+  font-weight: 700;
   line-height: .98;
   letter-spacing: .02em;
   text-transform: uppercase;
@@ -183,6 +198,7 @@ button { font: inherit; }
 .product-media img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
 .media-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, rgba(0,0,0,.4) 100%); }
 .product-badge {
+  font-weight: 700;
   position: absolute;
   top: 16px;
   left: 16px;
@@ -191,7 +207,7 @@ button { font: inherit; }
   color: var(--black);
   background: var(--yellow);
   border-radius: 7px;
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-family: var(--display-font);
   font-size: 13px;
   letter-spacing: .08em;
   line-height: 1;
@@ -201,9 +217,9 @@ button { font: inherit; }
 .product-info { padding: 20px 20px 18px; }
 .product-info h2 {
   margin: 0;
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-family: var(--display-font);
   font-size: var(--product-title-size);
-  font-weight: 400;
+  font-weight: 700;
   line-height: .98;
   letter-spacing: .018em;
   text-transform: uppercase;
@@ -232,13 +248,21 @@ button { font: inherit; }
 .product-card.is-no-photo .product-info h2 { font-size: 30px; }
 .product-card.is-no-photo .product-price { font-size: 35px; }
 .product-options { display: grid; gap: 14px; }
+.flavor-picker { display: flex; gap: 8px; margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+.flavor-picker legend { margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+.flavor-picker label { position: relative; flex: 1; min-width: 0; cursor: pointer; }
+.flavor-picker input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.flavor-picker span { display: grid; place-items: center; min-height: 44px; padding: 6px 4px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+.flavor-picker input:checked + span { color: var(--yellow); border-color: var(--yellow); background: rgba(255,212,0,.06); }
+.flavor-picker input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 3px; }
 .product-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.product-bottom + .product-bottom { padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18); }
+.product-bottom:not([hidden]) ~ .product-bottom:not([hidden]) { padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18); }
 .product-meta { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
 .product-volume { color: #dddcd6; font-size: var(--product-measure-size); }
-.product-price { color: var(--yellow); font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: var(--product-price-size); font-weight: 400; letter-spacing: .02em; line-height: .95; white-space: nowrap; }
+.product-price { color: var(--yellow); font-family: var(--display-font); font-size: var(--product-price-size); font-weight: 700; letter-spacing: .02em; line-height: .95; white-space: nowrap; }
 
 .add-product {
+  font-weight: 700;
   flex: 0 0 auto;
   min-width: 136px;
   min-height: 52px;
@@ -251,7 +275,7 @@ button { font: inherit; }
   background: rgba(5,5,5,.58);
   border: 1px solid rgba(255,255,255,.48);
   border-radius: 12px;
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-family: var(--display-font);
   font-size: 15px;
   letter-spacing: .055em;
   text-transform: uppercase;
@@ -293,9 +317,11 @@ button { font: inherit; }
 }
 .card-quantity-button:first-child { border-right: 1px solid rgba(255,255,255,.22); }
 .card-quantity-button:last-child { border-left: 1px solid rgba(255,255,255,.22); }
+.card-quantity-button:disabled, .quantity-button:disabled { opacity: .35; cursor: default; }
 .card-quantity-value {
+  font-weight: 700;
   color: var(--white);
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-family: var(--display-font);
   font-size: 20px;
   line-height: 1;
   text-align: center;
@@ -311,7 +337,7 @@ button { font: inherit; }
   border: 1px solid rgba(255,255,255,.22);
   border-radius: 22px;
 }
-.empty-category strong { display: block; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 34px; font-weight: 400; text-transform: uppercase; }
+.empty-category strong { display: block; font-family: var(--display-font); font-size: 34px; font-weight: 700; text-transform: uppercase; }
 .empty-category p { max-width: 360px; margin: 12px auto 0; color: var(--muted); line-height: 1.5; }
 
 .selection-tray {
@@ -335,7 +361,7 @@ button { font: inherit; }
 
 .selection-tray > div { display: flex; align-items: baseline; gap: 9px; padding-left: 4px; text-transform: uppercase; }
 .selection-tray > div span { color: #c1c0ba; font-size: 12px; font-weight: 800; letter-spacing: .08em; }
-.selection-tray > div strong { color: var(--yellow); font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 28px; font-weight: 400; }
+.selection-tray > div strong { color: var(--yellow); font-family: var(--display-font); font-size: 28px; font-weight: 700; }
 
 .show-selection {
   min-height: 54px;
@@ -392,10 +418,10 @@ button { font: inherit; }
 .promo-close path { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
 .promo-content { position: relative; margin-top: -24px; padding: 0 20px 22px; }
 .promo-kicker { margin: 0 0 7px; color: var(--yellow); font-size: 11px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
-.promo-content h2 { margin: 0; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 48px; font-weight: 400; line-height: .95; letter-spacing: .015em; text-transform: uppercase; }
+.promo-content h2 { margin: 0; font-family: var(--display-font); font-size: 48px; font-weight: 700; line-height: .95; letter-spacing: .015em; text-transform: uppercase; }
 .promo-content > p:not(.promo-kicker) { margin: 10px 0 0; color: #d7d6d0; font-size: 15px; line-height: 1.4; }
 .promo-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
-.promo-footer strong { color: var(--yellow); font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 35px; font-weight: 400; line-height: 1; white-space: nowrap; }
+.promo-footer strong { color: var(--yellow); font-family: var(--display-font); font-size: 35px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .promo-continue {
   min-height: 48px;
   padding: 0 15px;
@@ -433,23 +459,26 @@ body.has-promo { overflow: hidden; }
 .sheet-handle { width: 54px; height: 4px; margin: 2px auto 18px; background: #666; border-radius: 99px; }
 .sheet-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .sheet-header p { margin: 0 0 4px; color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.sheet-header h2 { margin: 0; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 42px; font-weight: 400; line-height: 1; text-transform: uppercase; }
+.sheet-header h2 { margin: 0; font-family: var(--display-font); font-size: 42px; font-weight: 700; line-height: 1; text-transform: uppercase; }
 .sheet-close { width: 46px; height: 46px; padding: 11px; color: var(--white); background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
 .sheet-close svg { width: 100%; height: 100%; }
 .sheet-close path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .sheet-items { display: grid; }
 .sheet-item { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.sheet-item h3 { margin: 0 0 7px; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 24px; font-weight: 400; text-transform: uppercase; }
+.sheet-item h3 { margin: 0 0 7px; font-family: var(--display-font); font-size: 24px; font-weight: 700; text-transform: uppercase; }
 .sheet-item p { margin: 0; color: var(--yellow); font-weight: 800; }
 .quantity-control { display: grid; grid-template-columns: 42px 34px 42px; align-items: center; align-self: center; text-align: center; }
 .quantity-button { width: 42px; height: 42px; color: var(--white); background: transparent; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; font-size: 24px; cursor: pointer; }
 .sheet-empty { padding: 48px 20px; text-align: center; }
-.sheet-empty strong { font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 29px; font-weight: 400; text-transform: uppercase; }
+.sheet-empty strong { font-family: var(--display-font); font-size: 29px; font-weight: 700; text-transform: uppercase; }
 .sheet-empty p { max-width: 340px; margin: 10px auto 0; color: var(--muted); line-height: 1.5; }
 .sheet-footer { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding-top: 20px; }
 .sheet-footer > span { color: var(--muted); text-transform: uppercase; }
-.sheet-footer > strong { color: var(--yellow); font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 34px; font-weight: 400; }
+.sheet-footer > strong { color: var(--yellow); font-family: var(--display-font); font-size: 34px; font-weight: 700; }
 .sheet-footer p { grid-column: 1 / -1; margin: 4px 0 0; color: #888; font-size: 12px; line-height: 1.4; }
+.clear-selection { grid-column: 1 / -1; justify-self: start; margin-top: 8px; min-height: 44px; padding: 8px 12px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.clear-selection:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.sheet-footer .storage-notice { color: var(--yellow); }
 body.has-sheet { overflow: hidden; }
 
 @media (max-width: 350px) {

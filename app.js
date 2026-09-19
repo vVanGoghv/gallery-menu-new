@@ -65,7 +65,7 @@ const productsBySection = {
       {
         id: 'food-bruno',
         name: 'Бруно',
-        description: 'Фетучини, томленная говядина, зелень, соус пилати/тайский, пармезан',
+        description: 'Фетучини, томленая говядина, зелень, соус пилати/тайский, пармезан',
         measure: '270 г',
         price: 750,
         image: 'assets/food/bruno.webp',
@@ -91,7 +91,7 @@ const productsBySection = {
       {
         id: 'food-pizza-four-cheese',
         name: '4 сыра',
-        description: 'Сыр чеддер, моцарелла, горгондзола пармезан, сливочный соус',
+        description: 'Сыр чеддер, моцарелла, горгонзола, пармезан, сливочный соус',
         measure: '500 г',
         price: 750,
         image: 'assets/food/pizza-four-cheese.webp',
@@ -99,7 +99,7 @@ const productsBySection = {
       {
         id: 'food-pizza-chicken-mushroom',
         name: 'Курица-грибы',
-        description: 'Сливочный соус, сыр чеддер, моцарелла куриная грудка, грибы шампиньоны, пармезан',
+        description: 'Сливочный соус, сыр чеддер, моцарелла, куриная грудка, грибы шампиньоны, пармезан',
         measure: '550 г',
         price: 800,
         image: 'assets/food/pizza-chicken-mushroom.webp',
@@ -107,7 +107,7 @@ const productsBySection = {
       {
         id: 'food-pizza-seafood',
         name: 'С морепродуктами',
-        description: 'Сыр Чеддер, моцарелла, кальмар, креветка, мидии, слабосоленный лосось сливочный соус, пармезан',
+        description: 'Сыр чеддер, моцарелла, кальмар, креветка, мидии, слабосоленый лосось, сливочный соус, пармезан',
         measure: '500 г',
         price: 850,
         image: 'assets/food/pizza-seafood.webp',
@@ -132,7 +132,7 @@ const productsBySection = {
     Салаты: [
       {
         id: 'food-salad-shrimp-brie',
-        name: 'Салат с жаренными креветками и сыром бри',
+        name: 'Салат с жареными креветками и сыром бри',
         description: 'Микс салата, креветки, сыр бри, авокадо, черри, апельсин, соус свит чили',
         measure: '180 г',
         price: 800,
@@ -258,7 +258,7 @@ const productsBySection = {
     Десерты: [
       {
         id: 'food-dessert-lingonberry',
-        name: 'Брусника с кедровыми орехами (сгущенка / мёд)',
+        name: 'Брусника с кедровыми орехами (сгущенка / мед)',
         description: null,
         measure: '125 г',
         price: 600,
@@ -291,7 +291,7 @@ const productsBySection = {
       },
       {
         id: 'food-dessert-ice-cream',
-        name: 'Мороженное шоколадное / пломбир (добавки на выбор)',
+        name: 'Мороженое шоколадное / пломбир (добавки на выбор)',
         description: null,
         measure: '200 г',
         price: 400,
@@ -331,9 +331,12 @@ const state = {
   category: 'Нарезки',
   selection: new Map(),
 };
+const selectionStorageKey = 'galleryLounge.selection.v1';
+const maxQuantity = 99;
+let storageAvailable = true;
 
 const categoryRail = document.querySelector('.category-rail');
-const primaryTabs = [...document.querySelectorAll('.primary-tab')];
+const primaryTabs = [...document.querySelectorAll('.primary-tab[data-section]')];
 const productFeed = document.querySelector('.product-feed');
 const cardTemplate = document.querySelector('#product-card-template');
 const sectionKicker = document.querySelector('#section-kicker');
@@ -353,6 +356,71 @@ const promoCard = document.querySelector('.promo-card');
 const promoClose = document.querySelector('.promo-close');
 const promoContinue = document.querySelector('.promo-continue');
 const promoSeenKey = 'galleryLounge.promo.summerSet2026.seen';
+const offersButton = document.querySelector('.offers-button');
+const clearSelection = document.querySelector('.clear-selection');
+const storageNotice = document.querySelector('.storage-notice');
+
+function getVariantId(variant) {
+  return variant.id || variant.measure || 'standard';
+}
+
+function saveSelection() {
+  try {
+    localStorage.setItem(selectionStorageKey, JSON.stringify({
+      version: 1,
+      section: state.section,
+      category: state.category,
+      items: [...state.selection.values()].map((entry) => ({
+        productId: entry.productId,
+        variantId: getVariantId(getProductVariants(productById.get(entry.productId))[entry.variantIndex]),
+        quantity: entry.quantity,
+      })),
+    }));
+    storageAvailable = true;
+  } catch {
+    storageAvailable = false;
+  }
+  storageNotice.hidden = storageAvailable;
+}
+
+function restoreSelection() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(selectionStorageKey));
+    if (!saved || saved.version !== 1 || !Array.isArray(saved.items)) return;
+    if (Object.hasOwn(sections, saved.section) && sections[saved.section].categories.includes(saved.category)) {
+      state.section = saved.section;
+      state.category = saved.category;
+    }
+    saved.items.forEach((entry) => {
+      if (!entry || !Number.isSafeInteger(entry.quantity) || entry.quantity < 1 || entry.quantity > maxQuantity) return;
+      const product = productById.get(entry.productId);
+      if (!product) return;
+      const variantIndex = getProductVariants(product).findIndex((variant) => getVariantId(variant) === entry.variantId);
+      if (variantIndex < 0) return;
+      state.selection.set(getSelectionKey(product.id, variantIndex), {
+        productId: product.id, variantIndex, quantity: entry.quantity,
+      });
+    });
+  } catch {
+    // Поврежденные данные не мешают открыть меню и собрать новый список.
+  }
+}
+
+function syncPrimaryTabs() {
+  primaryTabs.forEach((tab) => {
+    const active = tab.dataset.section === state.section;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-current', active ? 'page' : 'false');
+  });
+}
+
+function scrollToCategory() {
+  document.querySelector('.section-heading').scrollIntoView({ block: 'start' });
+}
+
+function getVariantDisplayName(product, variant) {
+  return [getProductDisplayName(product), variant.flavor].filter(Boolean).join(', ');
+}
 
 function formatPrice(value) {
   return `${value.toLocaleString('ru-RU')} ₽`;
@@ -384,7 +452,7 @@ function getProductDisplayName(product) {
 function getStarsAriaLabel(count) {
   if (count === 1) return '1 звезда';
   if (count >= 2 && count <= 4) return `${count} звезды`;
-  return `${count} звёзд`;
+  return `${count} звезд`;
 }
 
 function getSelectionKey(productId, variantIndex) {
@@ -406,7 +474,8 @@ function renderCategories() {
       state.category = category;
       renderCategories();
       renderContent();
-      document.querySelector('#menu-content').scrollIntoView({ block: 'start' });
+      saveSelection();
+      scrollToCategory();
     });
     categoryRail.append(button);
   });
@@ -490,10 +559,48 @@ function renderContent() {
     description.hidden = !product.description;
 
     const options = card.querySelector('.product-options');
-    getProductVariants(product).forEach((variant, variantIndex) => {
+    const variants = getProductVariants(product);
+    const flavors = [...new Set(variants.map((variant) => variant.flavor).filter(Boolean))];
+    const selectedVariant = variants.find((_, variantIndex) => state.selection.has(getSelectionKey(product.id, variantIndex)));
+    let selectedFlavor = selectedVariant?.flavor || flavors[0];
+    const updateFlavorImage = () => {
+      if (!product.image || !flavors.length) return;
+      image.src = product.flavorImages?.[selectedFlavor] || product.image;
+      image.alt = `${product.name}, ${selectedFlavor.toLowerCase()} из меню Gallery`;
+    };
+    updateFlavorImage();
+    if (flavors.length) {
+      const flavorPicker = document.createElement('fieldset');
+      flavorPicker.className = 'flavor-picker';
+      const legend = document.createElement('legend');
+      legend.textContent = 'Вкус';
+      flavorPicker.append(legend);
+      flavors.forEach((flavor) => {
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = `${product.id}-flavor`;
+        input.value = flavor;
+        input.checked = flavor === selectedFlavor;
+        const text = document.createElement('span');
+        text.textContent = flavor;
+        input.addEventListener('change', () => {
+          selectedFlavor = flavor;
+          updateFlavorImage();
+          options.querySelectorAll('.product-bottom').forEach((option) => {
+            option.hidden = variants[Number(option.dataset.variantIndex)].flavor !== selectedFlavor;
+          });
+        });
+        label.append(input, text);
+        flavorPicker.append(label);
+      });
+      options.before(flavorPicker);
+    }
+    variants.forEach((variant, variantIndex) => {
       const option = document.createElement('div');
       option.className = 'product-bottom';
       option.dataset.variantIndex = String(variantIndex);
+      option.hidden = Boolean(variant.flavor && variant.flavor !== selectedFlavor);
 
       const meta = document.createElement('div');
       meta.className = 'product-meta';
@@ -510,7 +617,7 @@ function renderContent() {
       addButton.className = 'add-product';
       addButton.type = 'button';
       addButton.innerHTML = '<span class="add-icon" aria-hidden="true">+</span><span class="add-label">Добавить</span>';
-      const productDisplayName = getProductDisplayName(product);
+      const productDisplayName = getVariantDisplayName(product, variant);
       const variantName = variant.measure ? `${productDisplayName}, ${variant.measure}` : productDisplayName;
       addButton.setAttribute('aria-label', `Добавить ${variantName} в список`);
       addButton.addEventListener('click', () => addProduct(product.id, variantIndex));
@@ -577,11 +684,12 @@ function updateCardButton(productId, variantIndex = 0) {
   const variant = getProductVariants(product)[variantIndex];
   const entry = state.selection.get(getSelectionKey(productId, variantIndex));
   const added = Boolean(entry);
-  const productDisplayName = getProductDisplayName(product);
+  const productDisplayName = getVariantDisplayName(product, variant);
   const variantName = variant?.measure ? `${productDisplayName}, ${variant.measure}` : productDisplayName;
   button.hidden = added;
   quantityControl.hidden = !added;
   quantityValue.textContent = entry ? String(entry.quantity) : '0';
+  option.querySelector('.card-quantity-button:last-child').disabled = entry?.quantity >= maxQuantity;
   button.setAttribute('aria-label', `Добавить ${variantName || 'позицию'} в список`);
 }
 
@@ -597,7 +705,9 @@ function updateSelectionUi() {
   selectionTotal.textContent = formatPrice(total);
   sheetTotal.textContent = formatPrice(total);
   showSelection.disabled = count === 0;
+  clearSelection.hidden = count === 0;
   renderSheetItems();
+  saveSelection();
 }
 
 function renderSheetItems() {
@@ -611,7 +721,7 @@ function renderSheetItems() {
 
     const item = document.createElement('article');
     item.className = 'sheet-item';
-    const productDisplayName = getProductDisplayName(product);
+    const productDisplayName = getVariantDisplayName(product, variant);
     item.innerHTML = `
       <div><h3></h3><p></p></div>
       <div class="quantity-control">
@@ -622,6 +732,7 @@ function renderSheetItems() {
     item.querySelector('h3').textContent = productDisplayName;
     const variantLabel = variant.measure ? `${variant.measure} · ` : '';
     item.querySelector('p').textContent = `${variantLabel}${formatPrice(variant.price * entry.quantity)}`;
+    item.querySelector('[data-delta="1"]').disabled = entry.quantity >= maxQuantity;
 
     item.querySelectorAll('.quantity-button').forEach((button) => {
       button.addEventListener('click', () => changeQuantity(selectionKey, Number(button.dataset.delta)));
@@ -634,6 +745,7 @@ function changeQuantity(selectionKey, delta) {
   const entry = state.selection.get(selectionKey);
   if (!entry) return;
   const next = entry.quantity + delta;
+  if (next > maxQuantity) return;
   if (next <= 0) state.selection.delete(selectionKey);
   else state.selection.set(selectionKey, { ...entry, quantity: next });
   updateSelectionUi();
@@ -653,11 +765,21 @@ function closeSheet() {
   sheet.hidden = true;
   sheetBackdrop.hidden = true;
   document.body.classList.remove('has-sheet');
-  showSelection.focus();
+  if (showSelection.disabled) categoryRail.querySelector('.is-active')?.focus();
+  else showSelection.focus();
 }
 
 function closePromo() {
   if (promoDialog?.open) promoDialog.close();
+}
+
+function openPromo() {
+  if (!promoDialog || typeof promoDialog.showModal !== 'function' || promoDialog.open) return;
+  const image = promoDialog.querySelector('img');
+  if (!image.getAttribute('src')) image.src = image.dataset.src;
+  promoDialog.showModal();
+  document.body.classList.add('has-promo');
+  promoClose?.focus();
 }
 
 function openPromoOnFirstVisit() {
@@ -672,9 +794,7 @@ function openPromoOnFirstVisit() {
 
   if (hasSeenPromo) return;
 
-  promoDialog.showModal();
-  document.body.classList.add('has-promo');
-  promoClose?.focus();
+  openPromo();
 
   try {
     localStorage.setItem(promoSeenKey, 'true');
@@ -687,18 +807,23 @@ primaryTabs.forEach((tab) => {
   tab.addEventListener('click', () => {
     state.section = tab.dataset.section;
     state.category = state.section === 'drinks' ? 'Коктейли' : sections[state.section].categories[0];
-    primaryTabs.forEach((candidate) => {
-      const active = candidate === tab;
-      candidate.classList.toggle('is-active', active);
-      candidate.setAttribute('aria-current', active ? 'page' : 'false');
-    });
+    syncPrimaryTabs();
     renderCategories();
     renderContent();
-    document.querySelector('#menu-content').scrollIntoView({ block: 'start' });
+    saveSelection();
+    scrollToCategory();
   });
 });
 
 showSelection.addEventListener('click', openSheet);
+offersButton.addEventListener('click', openPromo);
+clearSelection.addEventListener('click', () => {
+  if (!window.confirm('Очистить список выбранных позиций?')) return;
+  state.selection.clear();
+  updateSelectionUi();
+  renderContent();
+  closeSheet();
+});
 sheetClose.addEventListener('click', closeSheet);
 sheetBackdrop.addEventListener('click', closeSheet);
 promoClose?.addEventListener('click', closePromo);
@@ -719,6 +844,8 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !sheet.hidden) closeSheet();
 });
 
+restoreSelection();
+syncPrimaryTabs();
 renderCategories();
 renderContent();
 updateSelectionUi();

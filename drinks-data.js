@@ -22,12 +22,18 @@ const drinksCatalog = {
     },
     {
       id: 'drink-lemonade-mojito',
-      name: 'Мохито классический/клубничный',
+      name: 'Мохито',
       description: null,
       image: 'assets/drinks/lemonades/mojito.webp',
+      flavorImages: {
+        Классический: 'assets/drinks/lemonades/mojito.webp',
+        Клубничный: 'assets/drinks/cocktails/rum-mojito-strawberry.webp',
+      },
       variants: [
-        { measure: '400 мл', price: 400 },
-        { measure: '1000 мл', price: 800 },
+        { id: 'classic-400', flavor: 'Классический', measure: '400 мл', price: 400 },
+        { id: 'classic-1000', flavor: 'Классический', measure: '1000 мл', price: 800 },
+        { id: 'strawberry-400', flavor: 'Клубничный', measure: '400 мл', price: 400 },
+        { id: 'strawberry-1000', flavor: 'Клубничный', measure: '1000 мл', price: 800 },
       ],
     },
     {
@@ -84,7 +90,7 @@ const drinksCatalog = {
     {
       id: 'drink-cocktail-tropical-insolence',
       name: 'Тропическая наглость',
-      description: 'Белый ром, кокосовый ликёр, ананасовый сок, Блю Кюрасао, сок лайма',
+      description: 'Белый ром, кокосовый ликер, ананасовый сок, Блю Кюрасао, сок лайма',
       measure: '300 мл',
       price: 650,
       image: 'assets/drinks/cocktails/tropical-insolence.webp',
@@ -100,7 +106,7 @@ const drinksCatalog = {
     {
       id: 'drink-cocktail-green-fairy',
       name: 'Зеленая фея',
-      description: 'Водка, белый ром, серебряная текила, абсент, апельсиновый ликёр трипл-сек, Блю Кюрасао, сироп дыни, лимонный сок, энергетик',
+      description: 'Водка, белый ром, серебряная текила, абсент, апельсиновый ликер трипл-сек, Блю Кюрасао, сироп дыни, лимонный сок, энергетик',
       measure: '300 мл',
       price: 750,
       image: 'assets/drinks/cocktails/green-fairy.webp',
@@ -164,7 +170,7 @@ const drinksCatalog = {
     {
       id: 'drink-cocktail-playboy',
       name: 'Плейбой',
-      description: 'Белый ром, кокосовый ликёр, сливки, ананасовый сок',
+      description: 'Белый ром, кокосовый ликер, сливки, ананасовый сок',
       measure: '300 мл',
       price: 550,
       image: 'assets/drinks/cocktails/playboy.webp',
@@ -172,7 +178,7 @@ const drinksCatalog = {
     {
       id: 'drink-cocktail-ice-cherry-spritz',
       name: 'Айс Черри Спритц',
-      description: 'Апероль, вишнёвый сок, шампанское брют',
+      description: 'Апероль, вишневый сок, шампанское брют',
       measure: '300 мл',
       price: 650,
       image: 'assets/drinks/cocktails/ice-cherry-spritz.webp',
@@ -180,7 +186,7 @@ const drinksCatalog = {
     {
       id: 'drink-cocktail-polar-bear',
       name: 'Полярный медведь',
-      description: 'Сливки, бейлис, ром, кофейный ликёр',
+      description: 'Сливки, бейлис, ром, кофейный ликер',
       measure: '400 мл',
       price: 600,
       image: 'assets/drinks/cocktails/polar-bear.webp',
@@ -204,7 +210,7 @@ const drinksCatalog = {
     {
       id: 'drink-cocktail-mai-tai',
       name: 'Май Тай',
-      description: 'Амаретто, белый ром, тёмный ром, миндальный сироп, апельсиновый сок, ананасовый сок',
+      description: 'Амаретто, белый ром, темный ром, миндальный сироп, апельсиновый сок, ананасовый сок',
       measure: '400 мл',
       price: 750,
       image: 'assets/drinks/cocktails/mai-tai.webp',
@@ -220,9 +226,9 @@ const drinksCatalog = {
   ],
 
   Шоты: [
-    { id: 'drink-shot-b52', name: 'Б-52', description: 'Кофейный ликёр, Бейлис, трипл-сек', measure: '45 мл', price: 500, image: null },
-    { id: 'drink-shot-b53', name: 'Б-53', description: 'Кофейный ликёр, Бейлис, абсент', measure: '45 мл', price: 500, image: null },
-    { id: 'drink-shot-medusa', name: 'Медуза', description: 'Ром, трипл-сек, Бейлис, Блю Кюрасао, кокосовый ликёр', measure: '45 мл', price: 500, image: null },
+    { id: 'drink-shot-b52', name: 'Б-52', description: 'Кофейный ликер, Бейлис, трипл-сек', measure: '45 мл', price: 500, image: null },
+    { id: 'drink-shot-b53', name: 'Б-53', description: 'Кофейный ликер, Бейлис, абсент', measure: '45 мл', price: 500, image: null },
+    { id: 'drink-shot-medusa', name: 'Медуза', description: 'Ром, трипл-сек, Бейлис, Блю Кюрасао, кокосовый ликер', measure: '45 мл', price: 500, image: null },
     { id: 'drink-shot-green-mexican', name: 'Зеленый мексиканец', description: 'Текила, сироп «Зеленая дыня», лимонный сок', measure: '45 мл', price: 500, image: null },
     { id: 'drink-shot-uncle-vanya', name: 'Дядя Ваня', description: 'Водка, гранатовый сироп, лимонный сок', measure: '45 мл', price: 500, image: null },
     { id: 'drink-shot-sambuca', name: 'Самбука', description: 'Поджигается', measure: '40 мл', price: 500, image: null },

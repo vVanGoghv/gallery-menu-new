@@ -9,7 +9,7 @@
     <link rel="preload" href="assets/gallery-logo.png" as="image" />
     <link rel="preload" href="assets/food/meat-cut.webp" as="image" type="image/webp" />
     <link rel="preload" href="assets/fonts/oswald-bold.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261112" />
   </head>
   <body>
     <div class="page-pattern" aria-hidden="true"></div>
@@ -23,7 +23,6 @@
         <button type="button" class="primary-tab" data-section="drinks">Напитки</button>
         <button type="button" class="primary-tab is-active" data-section="food">Еда</button>
         <button type="button" class="primary-tab" data-section="hookahs">Кальяны</button>
-        <button type="button" class="primary-tab offers-button" aria-label="Открыть спецпредложения" aria-haspopup="dialog" aria-controls="special-offers">Акции</button>
       </nav>
 
       <div class="category-rail-wrap">
@@ -40,27 +39,6 @@
 
       <section class="product-feed" aria-live="polite"></section>
     </main>
-
-    <dialog id="special-offers" class="promo-dialog" aria-labelledby="promo-title" aria-describedby="promo-description">
-      <article class="promo-card">
-        <div class="promo-media">
-          <img data-src="assets/promo/summer-set.webp" alt="Кальян, ягодный лимонад и арбуз из летнего сета" />
-          <div class="promo-media-shade" aria-hidden="true"></div>
-          <button class="promo-close" type="button" aria-label="Закрыть специальное предложение">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg>
-          </button>
-        </div>
-        <div class="promo-content">
-          <p class="promo-kicker">Специальное предложение</p>
-          <h2 id="promo-title">Летний сет</h2>
-          <p id="promo-description">Кальян, лимонад, арбуз или дыня на выбор</p>
-          <div class="promo-footer">
-            <strong>2 500 ₽</strong>
-            <button class="promo-continue" type="button">Перейти к меню</button>
-          </div>
-        </div>
-      </article>
-    </dialog>
 
     <aside class="selection-tray" aria-label="Выбранные позиции">
       <div>
@@ -115,7 +93,7 @@
       </article>
     </template>
 
-    <script src="drinks-data.js"></script>
-    <script src="app.js"></script>
+    <script src="drinks-data.js?v=20261112"></script>
+    <script src="app.js?v=20261112"></script>
   </body>
 </html>

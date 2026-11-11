@@ -351,12 +351,6 @@ const sheetClose = document.querySelector('.sheet-close');
 const sheetItems = document.querySelector('.sheet-items');
 const sheetEmpty = document.querySelector('.sheet-empty');
 const sheetTotal = document.querySelector('#sheet-total');
-const promoDialog = document.querySelector('.promo-dialog');
-const promoCard = document.querySelector('.promo-card');
-const promoClose = document.querySelector('.promo-close');
-const promoContinue = document.querySelector('.promo-continue');
-const promoSeenKey = 'galleryLounge.promo.summerSet2026.seen';
-const offersButton = document.querySelector('.offers-button');
 const clearSelection = document.querySelector('.clear-selection');
 const storageNotice = document.querySelector('.storage-notice');
 
@@ -769,40 +763,6 @@ function closeSheet() {
   else showSelection.focus();
 }
 
-function closePromo() {
-  if (promoDialog?.open) promoDialog.close();
-}
-
-function openPromo() {
-  if (!promoDialog || typeof promoDialog.showModal !== 'function' || promoDialog.open) return;
-  const image = promoDialog.querySelector('img');
-  if (!image.getAttribute('src')) image.src = image.dataset.src;
-  promoDialog.showModal();
-  document.body.classList.add('has-promo');
-  promoClose?.focus();
-}
-
-function openPromoOnFirstVisit() {
-  if (!promoDialog || typeof promoDialog.showModal !== 'function') return;
-
-  let hasSeenPromo = false;
-  try {
-    hasSeenPromo = localStorage.getItem(promoSeenKey) === 'true';
-  } catch {
-    // Меню и предложение продолжают работать, даже если хранилище недоступно.
-  }
-
-  if (hasSeenPromo) return;
-
-  openPromo();
-
-  try {
-    localStorage.setItem(promoSeenKey, 'true');
-  } catch {
-    // В приватном режиме предложение может появиться снова при следующем визите.
-  }
-}
-
 primaryTabs.forEach((tab) => {
   tab.addEventListener('click', () => {
     state.section = tab.dataset.section;
@@ -816,7 +776,6 @@ primaryTabs.forEach((tab) => {
 });
 
 showSelection.addEventListener('click', openSheet);
-offersButton.addEventListener('click', openPromo);
 clearSelection.addEventListener('click', () => {
   if (!window.confirm('Очистить список выбранных позиций?')) return;
   state.selection.clear();
@@ -826,20 +785,6 @@ clearSelection.addEventListener('click', () => {
 });
 sheetClose.addEventListener('click', closeSheet);
 sheetBackdrop.addEventListener('click', closeSheet);
-promoClose?.addEventListener('click', closePromo);
-promoContinue?.addEventListener('click', closePromo);
-promoDialog?.addEventListener('close', () => {
-  document.body.classList.remove('has-promo');
-});
-promoDialog?.addEventListener('click', (event) => {
-  if (!promoCard) return;
-  const cardRect = promoCard.getBoundingClientRect();
-  const isInsideCard = event.clientX >= cardRect.left
-    && event.clientX <= cardRect.right
-    && event.clientY >= cardRect.top
-    && event.clientY <= cardRect.bottom;
-  if (!isInsideCard) closePromo();
-});
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !sheet.hidden) closeSheet();
 });
@@ -849,4 +794,3 @@ syncPrimaryTabs();
 renderCategories();
 renderContent();
 updateSelectionUi();
-setTimeout(openPromoOnFirstVisit, 0);

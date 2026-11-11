@@ -80,6 +80,15 @@ const drinksCatalog = {
 
   Коктейли: [
     {
+      id: 'drink-cocktail-dark-currant',
+      name: 'Dark Currant',
+      description: 'Джин, спрайт, сок лайма, пюре смородины',
+      measure: '400 мл',
+      price: 550,
+      image: 'assets/drinks/cocktails/dark-currant.webp',
+      badge: 'Новое',
+    },
+    {
       id: 'drink-cocktail-basil-smash',
       name: 'Бэзил Смэш',
       description: 'Джин, сахарный сироп, базилик, белок',
@@ -290,6 +299,33 @@ const drinksCatalog = {
   ],
 
   'Авторский чай': [
+    {
+      id: 'drink-author-tea-warm-blanket',
+      name: 'Теплый плед',
+      description: 'Чай черный с бергамотом, сок яблочный, корица, бадьян, сушеный апельсин, карамельный сироп',
+      measure: '1000 мл',
+      price: 550,
+      image: 'assets/drinks/author-tea/warm-blanket.webp',
+      badge: 'Новое',
+    },
+    {
+      id: 'drink-author-tea-cherry-pomegranate',
+      name: 'Вишня гранат',
+      description: 'Чай дикая вишня, сок вишневый, гранатовый сироп, лепестки роз, лимон, мята',
+      measure: '1000 мл',
+      price: 550,
+      image: 'assets/drinks/author-tea/cherry-pomegranate.webp',
+      badge: 'Новое',
+    },
+    {
+      id: 'drink-author-tea-spiced-kiwi-lime',
+      name: 'Пряный киви-лайм',
+      description: 'Чай зеленый, пюре киви, лайм, корица, бадьян, мед, мята',
+      measure: '1000 мл',
+      price: 550,
+      image: 'assets/drinks/author-tea/spiced-kiwi-lime.webp',
+      badge: 'Новое',
+    },
     {
       id: 'drink-author-tea-tropical',
       name: 'Тропический',

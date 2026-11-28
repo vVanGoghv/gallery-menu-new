@@ -427,12 +427,12 @@ const drinksCatalog = {
   ],
 
   Шампанское: [
-    { id: 'drink-sparkling-abrau-semisweet', name: 'Абрау-Дюрсо белое полусладкое', brandLine: 'Абрау-Дюрсо', typeLine: 'Белое полусладкое', description: null, measure: null, price: 1700, image: null },
-    { id: 'drink-sparkling-abrau-semidry', name: 'Абрау-Дюрсо белое полусухое', brandLine: 'Абрау-Дюрсо', typeLine: 'Белое полусухое', description: null, measure: null, price: 1700, image: null },
-    { id: 'drink-sparkling-abrau-brut', name: 'Абрау-Дюрсо брют', brandLine: 'Абрау-Дюрсо', typeLine: 'Брют', description: null, measure: null, price: 1700, image: null },
-    { id: 'drink-sparkling-golitsyn-semisweet', name: 'Лев Голицынъ белое полусладкое', brandLine: 'Лев Голицынъ', typeLine: 'Белое полусладкое', description: null, measure: null, price: 1700, image: null },
-    { id: 'drink-sparkling-golitsyn-semidry', name: 'Лев Голицынъ белое полусухое', brandLine: 'Лев Голицынъ', typeLine: 'Белое полусухое', description: null, measure: null, price: 1700, image: null },
-    { id: 'drink-sparkling-golitsyn-brut', name: 'Лев Голицынъ брют', brandLine: 'Лев Голицынъ', typeLine: 'Брют', description: null, measure: null, price: 1700, image: null },
+    { id: 'drink-sparkling-abrau-semisweet', name: 'Абрау-Дюрсо белое полусладкое', brandLine: 'Абрау-Дюрсо', typeLine: 'Белое полусладкое', description: null, measure: null, price: 2000, image: null },
+    { id: 'drink-sparkling-abrau-semidry', name: 'Абрау-Дюрсо белое полусухое', brandLine: 'Абрау-Дюрсо', typeLine: 'Белое полусухое', description: null, measure: null, price: 2000, image: null },
+    { id: 'drink-sparkling-abrau-brut', name: 'Абрау-Дюрсо брют', brandLine: 'Абрау-Дюрсо', typeLine: 'Брют', description: null, measure: null, price: 2000, image: null },
+    { id: 'drink-sparkling-golitsyn-semisweet', name: 'Лев Голицынъ белое полусладкое', brandLine: 'Лев Голицынъ', typeLine: 'Белое полусладкое', description: null, measure: null, price: 2000, image: null },
+    { id: 'drink-sparkling-golitsyn-semidry', name: 'Лев Голицынъ белое полусухое', brandLine: 'Лев Голицынъ', typeLine: 'Белое полусухое', description: null, measure: null, price: 2000, image: null },
+    { id: 'drink-sparkling-golitsyn-brut', name: 'Лев Голицынъ брют', brandLine: 'Лев Голицынъ', typeLine: 'Брют', description: null, measure: null, price: 2000, image: null },
   ],
 
   Вино: [
